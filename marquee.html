@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Marquee Components</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --gradient: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        section {
+            margin-bottom: 80px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h2 i {
+            color: var(--accent);
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .marquee-content {
+            display: flex;
+            width: max-content;
+        }
+
+        .marquee-item {
+            flex-shrink: 0;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Basic Horizontal Marquee */
+        .basic-marquee .marquee-content {
+            animation: basic-scroll 30s linear infinite;
+        }
+
+        @keyframes basic-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Reverse Horizontal Marquee */
+        .reverse-marquee .marquee-content {
+            animation: reverse-scroll 25s linear infinite;
+        }
+
+        @keyframes reverse-scroll {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Vertical Marquee */
+        .vertical-marquee {
+            height: 200px;
+        }
+
+        .vertical-marquee .marquee-content {
+            flex-direction: column;
+            animation: vertical-scroll 20s linear infinite;
+        }
+
+        @keyframes vertical-scroll {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        /* Bounce Marquee */
+        .bounce-marquee .marquee-content {
+            animation: bounce-scroll 20s linear infinite alternate;
+        }
+
+        @keyframes bounce-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-100% + 100vw)); }
+        }
+
+        /* Fade Marquee */
+        .fade-marquee {
+            position: relative;
+        }
+
+        .fade-marquee::before, .fade-marquee::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 100px;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .fade-marquee::before {
+            left: 0;
+            background: linear-gradient(to right, rgba(26, 26, 46, 1), rgba(26, 26, 46, 0));
+        }
+
+        .fade-marquee::after {
+            right: 0;
+            background: linear-gradient(to left, rgba(26, 26, 46, 1), rgba(26, 26, 46, 0));
+        }
+
+        .fade-marquee .marquee-content {
+            animation: fade-scroll 40s linear infinite;
+        }
+
+        @keyframes fade-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* 3D Tilt Marquee */
+        .tilt-marquee {
+            perspective: 500px;
+            transform-style: preserve-3d;
+        }
+
+        .tilt-marquee .marquee-content {
+            animation: tilt-scroll 25s linear infinite;
+            transform-style: preserve-3d;
+        }
+
+        .tilt-marquee .marquee-item {
+            transform: rotateY(25deg);
+            transition: transform 0.3s ease;
+        }
+
+        .tilt-marquee .marquee-item:hover {
+            transform: rotateY(0) scale(1.1);
+            z-index: 10;
+        }
+
+        @keyframes tilt-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Gradient Text Marquee */
+        .gradient-marquee .marquee-item {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .gradient-marquee .marquee-content {
+            animation: gradient-scroll 20s linear infinite;
+        }
+
+        @keyframes gradient-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Icon Marquee */
+        .icon-marquee .marquee-item {
+            font-size: 2.5rem;
+            color: var(--success);
+            transition: all 0.3s ease;
+        }
+
+        .icon-marquee .marquee-item:hover {
+            color: var(--accent);
+            transform: scale(1.2);
+        }
+
+        .icon-marquee .marquee-content {
+            animation: icon-scroll 30s linear infinite;
+        }
+
+        @keyframes icon-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Card Marquee */
+        .card-marquee .marquee-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 0 15px;
+            min-width: 200px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card-marquee .marquee-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .card-marquee .marquee-content {
+            animation: card-scroll 40s linear infinite;
+        }
+
+        @keyframes card-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Pause on hover */
+        .marquee-container:hover .marquee-content {
+            animation-play-state: paused;
+        }
+
+        /* Marquee items styling */
+        .marquee-item {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .tag {
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .tech-tag {
+            background: var(--accent);
+        }
+
+        .feature-tag {
+            background: var(--success);
+        }
+
+        .news-tag {
+            background: var(--warning);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+            
+            section {
+                padding: 20px;
+            }
+            
+            .marquee-item {
+                font-size: 1rem;
+            }
+            
+            .vertical-marquee {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Modern Marquee Components</h1>
+            <p class="subtitle">A collection of stylish marquee components from basic to abstract designs for modern websites</p>
+        </header>
+
+        <!-- Basic Horizontal Marquee -->
+        <section>
+            <h2><i class="fas fa-arrows-alt-h"></i> Basic Horizontal Marquee</h2>
+            <div class="marquee-container basic-marquee">
+                <div class="marquee-content">
+                    <div class="marquee-item">Web Development</div>
+                    <div class="marquee-item">UI/UX Design</div>
+                    <div class="marquee-item">Digital Marketing</div>
+                    <div class="marquee-item">Brand Strategy</div>
+                    <div class="marquee-item">Content Creation</div>
+                    <div class="marquee-item">E-commerce Solutions</div>
+                    <div class="marquee-item">Web Development</div>
+                    <div class="marquee-item">UI/UX Design</div>
+                    <div class="marquee-item">Digital Marketing</div>
+                    <div class="marquee-item">Brand Strategy</div>
+                    <div class="marquee-item">Content Creation</div>
+                    <div class="marquee-item">E-commerce Solutions</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reverse Horizontal Marquee -->
+        <section>
+            <h2><i class="fas fa-undo"></i> Reverse Horizontal Marquee</h2>
+            <div class="marquee-container reverse-marquee">
+                <div class="marquee-content">
+                    <div class="marquee-item"><span class="tag tech-tag">JavaScript</span></div>
+                    <div class="marquee-item"><span class="tag tech-tag">React</span></div>
+                    <div class="marquee-item"><span class="tag tech-tag">Vue.js</span></div>
+                    <div class="marquee-item"><span class="tag tech-tag">Angular</span></div>
+                    <div class="marquee-item"><span class="tag tech-tag">Node.js</span></div>
+                    <div class="marquee-item"><span class="tag tech-tag">Python</span></div>
+                    <div class="marquee-item"><span class="tag tech-tag">JavaScript</span></div>
+                    <div class="marquee-item"><span class="tag tech-tag">React</span></div>
+                    <div class="marquee-item"><span class="tag tech-tag">Vue.js</span></div>
+                    <div class="marquee-item"><span class="tag tech-tag">Angular</span></div>
+                    <div class="marquee-item"><span class="tag tech-tag">Node.js</span></div>
+                    <div class="marquee-item"><span class="tag tech-tag">Python</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vertical Marquee -->
+        <section>
+            <h2><i class="fas fa-arrows-alt-v"></i> Vertical Marquee</h2>
+            <div class="marquee-container vertical-marquee">
+                <div class="marquee-content">
+                    <div class="marquee-item">Latest News: New Product Launch</div>
+                    <div class="marquee-item">Featured: Interview with CEO</div>
+                    <div class="marquee-item">Event: Annual Conference 2023</div>
+                    <div class="marquee-item">Update: Platform Improvements</div>
+                    <div class="marquee-item">Latest News: New Product Launch</div>
+                    <div class="marquee-item">Featured: Interview with CEO</div>
+                    <div class="marquee-item">Event: Annual Conference 2023</div>
+                    <div class="marquee-item">Update: Platform Improvements</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bounce Marquee -->
+        <section>
+            <h2><i class="fas fa-exchange-alt"></i> Bounce Marquee</h2>
+            <div class="marquee-container bounce-marquee">
+                <div class="marquee-content">
+                    <div class="marquee-item">Innovation</div>
+                    <div class="marquee-item">Creativity</div>
+                    <div class="marquee-item">Excellence</div>
+                    <div class="marquee-item">Quality</div>
+                    <div class="marquee-item">Innovation</div>
+                    <div class="marquee-item">Creativity</div>
+                    <div class="marquee-item">Excellence</div>
+                    <div class="marquee-item">Quality</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fade Marquee -->
+        <section>
+            <h2><i class="fas fa-sun"></i> Fade Edge Marquee</h2>
+            <div class="marquee-container fade-marquee">
+                <div class="marquee-content">
+                    <div class="marquee-item"><span class="tag feature-tag">Responsive Design</span></div>
+                    <div class="marquee-item"><span class="tag feature-tag">Fast Loading</span></div>
+                    <div class="marquee-item"><span class="tag feature-tag">SEO Optimized</span></div>
+                    <div class="marquee-item"><span class="tag feature-tag">Secure</span></div>
+                    <div class="marquee-item"><span class="tag feature-tag">User Friendly</span></div>
+                    <div class="marquee-item"><span class="tag feature-tag">Responsive Design</span></div>
+                    <div class="marquee-item"><span class="tag feature-tag">Fast Loading</span></div>
+                    <div class="marquee-item"><span class="tag feature-tag">SEO Optimized</span></div>
+                    <div class="marquee-item"><span class="tag feature-tag">Secure</span></div>
+                    <div class="marquee-item"><span class="tag feature-tag">User Friendly</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3D Tilt Marquee -->
+        <section>
+            <h2><i class="fas fa-cube"></i> 3D Tilt Marquee</h2>
+            <div class="marquee-container tilt-marquee">
+                <div class="marquee-content">
+                    <div class="marquee-item">Design</div>
+                    <div class="marquee-item">Develop</div>
+                    <div class="marquee-item">Deploy</div>
+                    <div class="marquee-item">Deliver</div>
+                    <div class="marquee-item">Design</div>
+                    <div class="marquee-item">Develop</div>
+                    <div class="marquee-item">Deploy</div>
+                    <div class="marquee-item">Deliver</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gradient Text Marquee -->
+        <section>
+            <h2><i class="fas fa-palette"></i> Gradient Text Marquee</h2>
+            <div class="marquee-container gradient-marquee">
+                <div class="marquee-content">
+                    <div class="marquee-item">Modern</div>
+                    <div class="marquee-item">Elegant</div>
+                    <div class="marquee-item">Dynamic</div>
+                    <div class="marquee-item">Interactive</div>
+                    <div class="marquee-item">Modern</div>
+                    <div class="marquee-item">Elegant</div>
+                    <div class="marquee-item">Dynamic</div>
+                    <div class="marquee-item">Interactive</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Icon Marquee -->
+        <section>
+            <h2><i class="fas fa-icons"></i> Icon Marquee</h2>
+            <div class="marquee-container icon-marquee">
+                <div class="marquee-content">
+                    <div class="marquee-item"><i class="fab fa-html5"></i></div>
+                    <div class="marquee-item"><i class="fab fa-css3-alt"></i></div>
+                    <div class="marquee-item"><i class="fab fa-js"></i></div>
+                    <div class="marquee-item"><i class="fab fa-react"></i></div>
+                    <div class="marquee-item"><i class="fab fa-vuejs"></i></div>
+                    <div class="marquee-item"><i class="fab fa-node-js"></i></div>
+                    <div class="marquee-item"><i class="fab fa-python"></i></div>
+                    <div class="marquee-item"><i class="fab fa-figma"></i></div>
+                    <div class="marquee-item"><i class="fab fa-html5"></i></div>
+                    <div class="marquee-item"><i class="fab fa-css3-alt"></i></div>
+                    <div class="marquee-item"><i class="fab fa-js"></i></div>
+                    <div class="marquee-item"><i class="fab fa-react"></i></div>
+                    <div class="marquee-item"><i class="fab fa-vuejs"></i></div>
+                    <div class="marquee-item"><i class="fab fa-node-js"></i></div>
+                    <div class="marquee-item"><i class="fab fa-python"></i></div>
+                    <div class="marquee-item"><i class="fab fa-figma"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Card Marquee -->
+        <section>
+            <h2><i class="fas fa-layer-group"></i> Card Marquee</h2>
+            <div class="marquee-container card-marquee">
+                <div class="marquee-content">
+                    <div class="marquee-item">
+                        <h3>Web Design</h3>
+                        <p>Creating beautiful and functional interfaces</p>
+                    </div>
+                    <div class="marquee-item">
+                        <h3>Development</h3>
+                        <p>Building robust and scalable applications</p>
+                    </div>
+                    <div class="marquee-item">
+                        <h3>Marketing</h3>
+                        <p>Driving growth through strategic campaigns</p>
+                    </div>
+                    <div class="marquee-item">
+                        <h3>Consulting</h3>
+                        <p>Expert advice for your digital transformation</p>
+                    </div>
+                    <div class="marquee-item">
+                        <h3>Web Design</h3>
+                        <p>Creating beautiful and functional interfaces</p>
+                    </div>
+                    <div class="marquee-item">
+                        <h3>Development</h3>
+                        <p>Building robust and scalable applications</p>
+                    </div>
+                    <div class="marquee-item">
+                        <h3>Marketing</h3>
+                        <p>Driving growth through strategic campaigns</p>
+                    </div>
+                    <div class="marquee-item">
+                        <h3>Consulting</h3>
+                        <p>Expert advice for your digital transformation</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Pause animation when tab is not visible
+        document.addEventListener('visibilitychange', function() {
+            const marquees = document.querySelectorAll('.marquee-content');
+            if (document.hidden) {
+                marquees.forEach(marquee => {
+                    marquee.style.animationPlayState = 'paused';
+                });
+            } else {
+                marquees.forEach(marquee => {
+                    marquee.style.animationPlayState = 'running';
+                });
+            }
+        });
+
+        // Add random color to icon marquee items on click
+        document.querySelectorAll('.icon-marquee .marquee-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const colors = ['#4361ee', '#3a0ca3', '#f72585', '#4cc9f0', '#f8961e'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                this.style.color = randomColor;
+            });
+        });
+    </script>
+</body>
+</html>
